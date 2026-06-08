@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANDINO'S SLOTS</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(to bottom,#1a1a1a,#000);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    color:gold;
+    margin-top:20px;
+    text-shadow:0 0 10px gold;
+}
+
+.casino{
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+.info{
+    font-size:24px;
+    margin:20px;
+}
+
+.rodillos{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:30px 0;
+}
+
+.rodillo{
+    width:100px;
+    height:100px;
+    background:white;
+    color:black;
+    font-size:60px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:15px;
+    box-shadow:0 0 20px gold;
+}
+
+button{
+    background:gold;
+    color:black;
+    border:none;
+    padding:15px 35px;
+    font-size:22px;
+    font-weight:bold;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:active{
+    transform:scale(0.98);
+}
+
+.resultado{
+    margin-top:20px;
+    font-size:24px;
+    min-height:40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="casino">
+
+<h1>🎰 ANDINO'S SLOTS 🎰</h1>
+
+<div class="info">
+Créditos: <span id="creditos">1000</span>
+</div>
+
+<div class="rodillos">
+    <div class="rodillo" id="r1">❓</div>
+    <div class="rodillo" id="r2">❓</div>
+    <div class="rodillo" id="r3">❓</div>
+</div>
+
+<button onclick="girar()">GIRAR</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+let creditos = 1000;
+
+const simbolos = [
+    "🍒",
+    "🍋",
+    "⭐",
+    "💎",
+    "7️⃣"
+];
+
+function actualizar(){
+    document.getElementById("creditos").textContent = creditos;
+}
+
+function girar(){
+
+    if(creditos < 10){
+        document.getElementById("resultado").textContent =
+        "No tienes créditos suficientes.";
+        return;
+    }
+
+    creditos -= 10;
+
+    let a = simbolos[Math.floor(Math.random()*simbolos.length)];
+    let b = simbolos[Math.floor(Math.random()*simbolos.length)];
+    let c = simbolos[Math.floor(Math.random()*simbolos.length)];
+
+    document.getElementById("r1").textContent = a;
+    document.getElementById("r2").textContent = b;
+    document.getElementById("r3").textContent = c;
+
+    let premio = 0;
+
+    if(a === b && b === c){
+
+        switch(a){
+            case "🍒":
+                premio = 50;
+                break;
+            case "🍋":
+                premio = 75;
+                break;
+            case "⭐":
+                premio = 100;
+                break;
+            case "💎":
+                premio = 200;
+                break;
+            case "7️⃣":
+                premio = 500;
+                break;
+        }
+
+        creditos += premio;
+
+        document.getElementById("resultado").textContent =
+        "🎉 ¡Ganaste " + premio + " créditos!";
+    }else{
+        document.getElementById("resultado").textContent =
+        "Sigue intentando...";
+    }
+
+    actualizar();
+}
+
+actualizar();
+</script>
+
+</body>
+</html>
